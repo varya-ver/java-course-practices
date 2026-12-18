@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// Класс с модульными тестами для проверки публичных методов из Main
+// Класс с модульными тестами для проверки публичных методов из pr8.Main
 class MainTest {
 
     // @TempDir — специальная аннотация JUnit 5: перед каждым тестом сама создаёт
@@ -30,7 +30,7 @@ class MainTest {
         // Записываем в исходный файл тестовый текст в кодировке UTF-8
         Files.writeString(src, "Тестовый текст", StandardCharsets.UTF_8);
 
-        // Вызываем наш проверяемый метод копирования из класса Main
+        // Вызываем наш проверяемый метод копирования из класса pr8.Main
         Main.copy(src, dst);
 
         // Проверяем, что файл-копия действительно появился на диске
@@ -80,7 +80,7 @@ class MainTest {
         // Записываем этот список во входной файл в кодировке UTF-8
         Files.write(input, data, StandardCharsets.UTF_8);
 
-        // Вызываем наш метод фильтрации из класса Main
+        // Вызываем наш метод фильтрации из класса pr8.Main
         Main.filterThirdCourse(input, output);
 
         // Проверяем, что выходной файл output.txt был создан

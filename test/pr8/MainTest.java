@@ -43,7 +43,7 @@ class MainTest {
 
     @Test
     void testGroupByAuthor() {
-        // Проверяем группировку книг по автору в Map<String, List<Book>>
+        // Проверяем группировку книг по автору в Map<String, List<pr8.Book>>
         List<Book> books = List.of(
                 new Book("1", "Мастер и Маргарита", "Булгаков", 1966),
                 new Book("2", "Собачье сердце", "Булгаков", 1925),
@@ -103,7 +103,7 @@ class MainTest {
 
     @Test
     void testSumWithBooks() {
-        // Проверяем метод Main.sum для непустого списка
+        // Проверяем метод pr8.Main.sum для непустого списка
         List<Book> books = List.of(
                 new Book("1", "Книга 1", "Автор", 2000),
                 new Book("2", "Книга 2", "Автор", 2010)

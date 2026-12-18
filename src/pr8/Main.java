@@ -1,10 +1,12 @@
+package pr8;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.function.*;
 
 public class Main {
-    // 1. Парсинг строк в List<Book> + пропуск битых строк с сообщением
+    // 1. Парсинг строк в List<pr8.Book> + пропуск битых строк с сообщением
     public static List<Book> parseBooks(List<String> lines) {
         List<Book> books = new ArrayList<>(); // список прочитанных книг
         for (String line : lines) {
@@ -24,7 +26,7 @@ public class Main {
         return books;
     }
 
-    // 2. Группировка Map<String, List<Book>> по автору
+    // 2. Группировка Map<String, List<pr8.Book>> по автору
     public static Map<String, List<Book>> groupByAuthor(List<Book> books) {
         Map<String, List<Book>> byAuthor = new HashMap<>();
         for (Book b : books) {
@@ -58,7 +60,7 @@ public class Main {
         return top;
     }
 
-    // 5. Отбор книг через стандартный функциональный интерфейс Predicate<Book>
+    // 5. Отбор книг через стандартный функциональный интерфейс Predicate<pr8.Book>
     public static List<Book> filterBooks(List<Book> books, Predicate<Book> condition) {
         List<Book> result = new ArrayList<>();
         for (Book b : books) {
@@ -79,11 +81,11 @@ public class Main {
     }
 
     public static void main(String[] args) throws Exception {
-        // Чтение файла в List<Book>
+        // Чтение файла в List<pr8.Book>
         List<String> lines = Files.readAllLines(Path.of("books.txt"));
         List<Book> books = parseBooks(lines);
 
-        // Группировка Map<String, List<Book>> по автору
+        // Группировка Map<String, List<pr8.Book>> по автору
         Map<String, List<Book>> byAuthor = groupByAuthor(books);
         System.out.println("\nГруппировка по авторам: " + byAuthor);
 
@@ -100,14 +102,14 @@ public class Main {
         }
 
         // -Стандартные функциональные интерфейсы
-        // Predicate<Book>: отбор книг с годом выше порога (2 порога, один даёт пустой список)
+        // Predicate<pr8.Book>: отбор книг с годом выше порога (2 порога, один даёт пустой список)
         Predicate<Book> after2000 = b -> b.getYear() > 2000;
         Predicate<Book> after2025 = b -> b.getYear() > 2025;
 
         List<Book> list1 = filterBooks(books, after2000); // проверяем 1-й порог
         List<Book> list2 = filterBooks(books, after2025); // проверяем 2-й порог (список останется пустым)
 
-        // Function<Book, String> и Consumer<String>
+        // Function<pr8.Book, String> и Consumer<String>
         Function<Book, String> toReport = b -> "[" + b.getIsbn() + "] " + b.getTitle() + " - " + b.getYear() + " г.";
         Consumer<String> printer = System.out::println; // ссылка на метод печати
 
@@ -117,7 +119,7 @@ public class Main {
         }
         System.out.println("Книг после 2025 года: " + list2.size());
 
-        // Calculation<Book> и вызов метода sum для исходного и отобранных списков
+        // pr8.Calculation<pr8.Book> и вызов метода sum для исходного и отобранных списков
         Calculation<Book> getYear = b -> b.getYear();
         System.out.println("\nСумма годов (исходный список): " + sum(books, getYear));
         System.out.println("Сумма годов (после 2000 г.): " + sum(list1, getYear));
